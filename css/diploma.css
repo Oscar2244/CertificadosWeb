@@ -1,0 +1,211 @@
+:root {
+    --oro: #b8860b;
+    --navy: #0f172a;
+    --crema: #fdfcf8;
+    --white: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color: #f1f5f9;
+    font-family: 'Montserrat', sans-serif;
+    color: var(--navy);
+}
+
+/* Panel de Edición */
+.editor-container {
+    max-width: 900px;
+    margin: 20px auto;
+    background: var(--white);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.btn-print {
+    background: var(--navy);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    width: 100%;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.btn-print:hover { background: var(--oro); }
+
+/* --- DISEÑO DEL CERTIFICADO (HORIZONTAL) --- */
+#certificado-area {
+    width: 1000px; 
+    height: 700px;
+    background-color: var(--crema);
+    margin: 40px auto;
+    padding: 30px;
+    position: relative;
+    box-shadow: 0 0 40px rgba(0,0,0,0.1);
+}
+
+.borde-externo {
+    border: 12px solid var(--navy);
+    height: 100%;
+    padding: 10px;
+}
+
+.borde-interno {
+    border: 3px solid var(--oro);
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px;
+}
+
+.institucion { font-weight: 600; letter-spacing: 2px; font-size: 14px; }
+.facultad { color: var(--oro); font-weight: 700; margin-bottom: 20px; }
+
+h1 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 55px;
+    margin: 20px 0;
+    letter-spacing: 8px;
+}
+
+.subtitulo { font-size: 16px; letter-spacing: 4px; margin-bottom: 30px; }
+
+#displayNombre {
+    font-family: 'Great Vibes', cursive;
+    font-size: 60px;
+    color: var(--oro);
+    margin: 25px 0;
+}
+
+.descripcion { font-size: 18px; font-style: italic; max-width: 700px; margin: 0 auto; }
+#displayCurso { font-size: 24px; font-weight: 700; text-transform: uppercase; margin-top: 15px; }
+.fecha-emision { margin-top: 40px; font-size: 15px; }
+
+.firmas {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    margin-top: 50px;
+}
+
+.linea-firma { border-top: 1px solid var(--navy); width: 180px; margin-bottom: 10px; }
+
+.sello {
+    width: 90px;
+    height: 90px;
+    border: 2px solid var(--oro);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--oro);
+    font-weight: 700;
+    font-size: 12px;
+}
+
+/* --- CONFIGURACIÓN DE IMPRESIÓN --- */
+@media print {
+    @page { 
+        size: landscape; 
+        margin: 0; 
+    }
+    
+    .no-print { display: none !important; }
+    
+    html, body {
+        height: 100%;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden; 
+    }
+    
+    #certificado-area {
+        margin: 0;
+        width: 100vw;
+        height: 100vh;
+        box-shadow: none;
+        border: none;
+        page-break-after: avoid;
+        page-break-before: avoid;
+    }
+
+    .borde-externo { 
+        height: 94vh; 
+        width: 96vw; 
+        margin: 2vh auto; 
+    }
+}
+
+/* --- DISEÑO RESPONSIVO (MÓVILES Y TABLETS) --- */
+.certificado-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    overflow-x: auto;
+    padding: 20px 0;
+}
+
+@media screen and (max-width: 1050px) {
+    #certificado-area {
+        transform: scale(0.8);
+        transform-origin: top center;
+        margin-bottom: -140px; 
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .editor-container {
+        margin: 10px;
+        padding: 15px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr; 
+        gap: 12px;
+    }
+
+    #certificado-area {
+        transform: scale(0.5);
+        transform-origin: top center;
+        margin-bottom: -350px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    #certificado-area {
+        transform: scale(0.35);
+        transform-origin: top center;
+        margin-bottom: -450px;
+    }
+    
+    .certificado-wrapper {
+        justify-content: flex-start; 
+    }
+}
